@@ -36,7 +36,7 @@ layout: default
       {% if s.text %}<p>{{ s.text }}</p>{% endif %}
       {% for g in s.groups %}
         {% if g.title %}<h3>{{ g.title }}</h3>{% endif %}
-        <div class="media-grid media-grid--{{ g.cols | default: 1 }}">
+        <div class="media-grid media-grid--{{ g.cols | default: 1 }}"{% if g.widths %} style="grid-template-columns: {{ g.widths }}"{% endif %}>
           {% for m in g.items %}
           <figure class="project-fig">
             {% if m.src contains '.mp4' %}<video autoplay loop muted playsinline src="{{ base | append: m.src | relative_url }}"></video>

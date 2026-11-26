@@ -242,6 +242,7 @@ address { font-style: normal; margin-bottom: 1em; }
 .project-fig img, .project-fig video, .project-video { width: 100%; height: auto; display: block; border-radius: 6px; border: 1px solid var(--line); background: #fff; }
 .project-fig figcaption { font-size: .85rem; color: var(--ink-soft); text-align: center; margin-top: 6px; }
 .media-grid { display: grid; gap: 16px; align-items: start; }
+.media-grid > * { min-width: 0; }
 .media-grid--2 { grid-template-columns: repeat(2, 1fr); }
 .media-grid--3 { grid-template-columns: repeat(3, 1fr); }
 .note-text { font-size: .9rem; color: var(--ink-soft); margin-top: 2em; }
@@ -266,4 +267,15 @@ address { font-style: normal; margin-bottom: 1em; }
 .project-page table.results th:first-child, .project-page table.results td:first-child { text-align: left; }
 .project-page table.results thead th { color: var(--ink-soft); font-weight: 600; }
 .project-page table.results em { color: var(--ink-soft); }
+/* The results heat map (make_charts.py site_tables): shaded cells with a 2px gap, numbers kept. */
+.project-page .heat-wrap { overflow-x: auto; }
+.project-page table.results.heat { border-collapse: separate; border-spacing: 2px; }
+.project-page table.results.heat td { border-bottom: 0; border-radius: 3px; min-width: 3.2em; }
+.project-page table.results.heat th { border-bottom: 0; font-weight: 600; }
+.project-page table.results.heat tbody th { text-align: left; font-weight: 500; white-space: nowrap; padding-right: 12px; }
+.project-page table.results.heat td.heat-none { background: #eef0f3; color: var(--ink-soft); }
+.project-page .heat-legend { display: flex; align-items: center; gap: 0; font-size: .8rem; color: var(--ink-soft); margin: -16px 0 28px; }
+.project-page .heat-legend span { display: inline-block; width: 22px; height: 12px; }
+.project-page .heat-legend span:first-child { margin-left: 8px; }
+.project-page .heat-legend span:last-child { margin-right: 8px; }
 @media (max-width: 640px) { .project-page table.results { font-size: .82rem; } .project-page table.results th, .project-page table.results td { padding: 5px 4px; } }
