@@ -20,7 +20,7 @@ layout: default
 <section class="section">
   <div class="container narrow project-page">
     {% for m in page.teaser %}
-      <figure class="project-fig">{% if m.src contains '.mp4' %}<video controls preload="metadata" playsinline src="{{ base | append: m.src | relative_url }}"></video>{% else %}<img src="{{ base | append: m.src | relative_url }}" alt="{{ m.caption | default: page.title }}" loading="lazy">{% endif %}{% if m.caption %}<figcaption>{{ m.caption }}</figcaption>{% endif %}</figure>
+      <figure class="project-fig">{% if m.src contains '.mp4' %}<video controls preload="metadata" playsinline src="{{ base | append: m.src | relative_url }}">{% if m.track %}<track kind="captions" srclang="en" label="English" src="{{ base | append: m.track | relative_url }}" default>{% endif %}</video>{% else %}<img src="{{ base | append: m.src | relative_url }}" alt="{{ m.caption | default: page.title }}" loading="lazy">{% endif %}{% if m.caption %}<figcaption>{{ m.caption }}</figcaption>{% endif %}</figure>
     {% endfor %}
 
     <h2>Abstract</h2>

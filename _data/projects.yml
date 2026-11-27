@@ -4,7 +4,7 @@
   image: /assets/img/papers/c2r2-jawtn.jpg
   link: /projects/c2r2-jawtn/
 - title: LaGarNet
-  blurb: "arXiv 2025 · Goal-conditioned recurrent state-space models for pick-and-place garment flattening."
+  blurb: "Under review, IEEE RA-L · Latent world models for quasi-static pick-and-place garment flattening."
   image: /assets/img/papers/lagarnet.jpg
   link: /projects/lagarnet/
 - title: DRAPER

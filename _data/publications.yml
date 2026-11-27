@@ -30,11 +30,11 @@
       links: { paper: "https://doi.org/10.3390/s23052389" }
 - year: Preprints
   items:
-    - authors: "H. A. Kadi, K. Terzić"
-      title: "LaGarNet: Goal-Conditioned Recurrent State-Space Models for Pick-and-Place Garment Flattening"
+    - authors: "H. A. Kadi, J. Oyekan, K. Terzić"
+      title: "LaGarNet: Latent World Models for Quasi-Static Pick-and-Place Garment Flattening"
       image: /assets/img/papers/lagarnet.jpg
       website: /projects/lagarnet/
-      venue: "arXiv 2025"
+      venue: "Under review, IEEE RA-L"
       links: { arXiv: "https://arxiv.org/abs/2508.17070", code: "https://github.com/st-cortex-lab/LaGarNet" }
     - authors: "H. A. Kadi, K. Terzić"
       title: "Agent-Arena: A General Framework for Evaluating Control Algorithms"

@@ -245,10 +245,11 @@ address { font-style: normal; margin-bottom: 1em; }
 .media-grid > * { min-width: 0; }
 .media-grid--2 { grid-template-columns: repeat(2, 1fr); }
 .media-grid--3 { grid-template-columns: repeat(3, 1fr); }
+.media-grid--4 { grid-template-columns: repeat(4, 1fr); }
 .note-text { font-size: .9rem; color: var(--ink-soft); margin-top: 2em; }
 .bibtex { background: var(--surface-alt); border: 1px solid var(--line); border-radius: 6px; padding: 16px; overflow-x: auto; font-size: .82rem; line-height: 1.5; }
 @media (max-width: 640px) {
-  .media-grid--2, .media-grid--3 { grid-template-columns: 1fr 1fr; }
+  .media-grid--2, .media-grid--3, .media-grid--4 { grid-template-columns: 1fr 1fr; }
   .abstract { text-align: left; }
 }
 
@@ -261,6 +262,9 @@ address { font-style: normal; margin-bottom: 1em; }
   .pub-thumb img { height: 160px; }
 }
 
+/* Wide tables scroll inside their box on a phone, not the page. */
+.table-scroll { overflow-x: auto; margin: 8px 0 28px; }
+.project-page .table-scroll table.results { margin: 0; }
 /* Results tables on a project page (generated, e.g. _includes/c2r2_results.html) */
 .project-page table.results { width: 100%; border-collapse: collapse; margin: 8px 0 28px; font-size: .95rem; font-variant-numeric: tabular-nums; }
 .project-page table.results th, .project-page table.results td { padding: 6px 10px; border-bottom: 1px solid var(--line); text-align: center; }

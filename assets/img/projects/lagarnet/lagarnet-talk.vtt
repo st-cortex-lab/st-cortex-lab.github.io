@@ -1,0 +1,435 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:00.861
+Hello everyone.
+
+2
+00:00:00.861 --> 00:00:02.986
+Today, I will be presenting LaGarNet:
+
+3
+00:00:02.986 --> 00:00:07.695
+a latent world model designed for quasi-static,
+pick-and-place garment flattening.
+
+4
+00:00:07.695 --> 00:00:12.404
+We show that a single policy trained
+entirely in simulation flattens four distinct
+
+5
+00:00:12.404 --> 00:00:14.184
+garment types on real hardware,
+
+6
+00:00:14.184 --> 00:00:15.792
+with no further fine-tuning.
+
+7
+00:00:16.142 --> 00:00:20.882
+Our solution is LaGarNet, built upon a
+goal-conditioned recurrent state-space model.
+
+8
+00:00:20.882 --> 00:00:25.453
+The fundamental design choice here is the
+direct integration of goal-conditioning
+
+9
+00:00:25.453 --> 00:00:27.767
+into the latent inference process itself.
+
+10
+00:00:27.767 --> 00:00:32.225
+Both the prior and posterior distributions
+over the latent state are explicitly
+
+11
+00:00:32.225 --> 00:00:32.845
+goal-aware.
+
+12
+00:00:32.845 --> 00:00:37.247
+A recurrent backbone maintains a belief
+state over the occluded regions of the
+
+13
+00:00:37.247 --> 00:00:37.698
+garment,
+
+14
+00:00:37.698 --> 00:00:41.874
+while a joint decoder predicts both
+the top-down mask and the task reward.
+
+15
+00:00:41.874 --> 00:00:45.091
+During inference, we plan
+using the cross-entropy method,
+
+16
+00:00:45.091 --> 00:00:49.661
+sampling candidate pick-and-place actions
+and ranking them based on the predicted
+
+17
+00:00:49.661 --> 00:00:50.056
+reward.
+
+18
+00:00:50.056 --> 00:00:54.627
+Ablation studies reveal that removing
+goal-conditioning from the latent inference
+
+19
+00:00:54.627 --> 00:00:58.126
+costs twenty-two and a half
+percentage points of success rate,
+
+20
+00:00:58.126 --> 00:01:01.230
+from seventy-five percent
+down to fifty-two and a half.
+
+21
+00:01:01.580 --> 00:01:04.631
+Our second contribution is
+the data collection paradigm.
+
+22
+00:01:04.631 --> 00:01:08.445
+We train a Diffusion Policy expert
+on just fifty human demonstrations,
+
+23
+00:01:08.445 --> 00:01:13.021
+allowing it to reliably reach near-flattened
+states that a random exploration policy
+
+24
+00:01:13.021 --> 00:01:14.220
+would rarely discover.
+
+25
+00:01:14.220 --> 00:01:18.688
+We then mix this expert's rollouts in a
+one-to-one ratio with a mask-biased random
+
+26
+00:01:18.688 --> 00:01:19.069
+policy,
+
+27
+00:01:19.069 --> 00:01:23.483
+which drives state exploration by uniformly
+sampling pick points exclusively from
+
+28
+00:01:23.483 --> 00:01:25.226
+the garment's segmentation mask.
+
+29
+00:01:25.226 --> 00:01:29.694
+This approach yields a robust dataset of
+five thousand episodes without relying on
+
+30
+00:01:29.694 --> 00:01:31.056
+complex scripted oracles,
+
+31
+00:01:31.056 --> 00:01:35.524
+creating a paradigm that is agnostic to
+cloth dynamics and likely to generalise to
+
+32
+00:01:35.524 --> 00:01:37.159
+other deformable object tasks.
+
+33
+00:01:37.509 --> 00:01:41.119
+Our third contribution is a
+novel coverage-alignment reward.
+
+34
+00:01:41.119 --> 00:01:44.670
+This metric jointly evaluates
+state coverage and alignment,
+
+35
+00:01:44.670 --> 00:01:48.161
+computed entirely from top-down
+binary segmentation masks.
+
+36
+00:01:48.161 --> 00:01:48.762
+Crucially,
+
+37
+00:01:48.762 --> 00:01:53.577
+it eliminates the need for privileged
+particle-level state or learned smoothness
+
+38
+00:01:53.577 --> 00:01:54.239
+estimators.
+
+39
+00:01:54.239 --> 00:01:59.234
+This allows the exact same continuous and
+linear reward function to be evaluated in
+
+40
+00:01:59.234 --> 00:02:01.942
+simulation and directly
+on physical hardware,
+
+41
+00:02:01.942 --> 00:02:04.891
+making it highly amenable
+to predictive learning.
+
+42
+00:02:05.241 --> 00:02:08.005
+In simulation, LaGarNet
+achieves parity with MEDOR,
+
+43
+00:02:08.005 --> 00:02:10.174
+the state-of-the-art mesh-based planner,
+
+44
+00:02:10.174 --> 00:02:14.510
+whilst outperforming both PlaNet-ClothPick
+and Diffusion Policy across short and
+
+45
+00:02:14.510 --> 00:02:15.865
+medium planning horizons.
+
+46
+00:02:15.865 --> 00:02:17.058
+Furthermore, a single,
+
+47
+00:02:17.058 --> 00:02:20.690
+unified policy trained across all
+garments outperforms specialised,
+
+48
+00:02:20.690 --> 00:02:21.991
+single-garment variants,
+
+49
+00:02:21.991 --> 00:02:25.948
+suggesting that morphological diversity
+acts as a beneficial regulariser.
+
+50
+00:02:25.948 --> 00:02:26.544
+Ultimately,
+
+51
+00:02:26.544 --> 00:02:31.097
+the policy exceeds ninety-five percent
+normalised coverage across all four simulated
+
+52
+00:02:31.097 --> 00:02:33.591
+garment categories within
+twenty action steps.
+
+53
+00:02:33.941 --> 00:02:37.239
+This comparison also has a
+crucial computational dimension.
+
+54
+00:02:37.239 --> 00:02:41.822
+LaGarNet requires five times fewer parameters
+than MEDOR and plans seventeen times
+
+55
+00:02:41.822 --> 00:02:42.214
+faster,
+
+56
+00:02:42.214 --> 00:02:44.170
+with no loss in flattening quality.
+
+57
+00:02:44.170 --> 00:02:48.027
+Six seconds of planning per action
+is affordable on a physical robot,
+
+58
+00:02:48.027 --> 00:02:50.431
+where one hundred and
+three seconds is not.
+
+59
+00:02:50.431 --> 00:02:55.071
+We are careful not to overstate this: with
+perception and robot execution included,
+
+60
+00:02:55.071 --> 00:02:58.984
+a single real manipulation step still
+takes about twenty-four seconds,
+
+61
+00:02:58.984 --> 00:03:02.897
+so the full perception-action cycle
+remains the deployment bottleneck.
+
+62
+00:03:03.247 --> 00:03:07.902
+We subsequently transferred this
+simulation-trained policy directly to a physical
+
+63
+00:03:07.902 --> 00:03:08.879
+UR5e robotic arm,
+
+64
+00:03:08.879 --> 00:03:11.638
+achieving this with zero
+real-world fine-tuning.
+
+65
+00:03:11.638 --> 00:03:15.604
+The videos shown here demonstrate
+rollouts on all four garment types,
+
+66
+00:03:15.604 --> 00:03:17.673
+accelerated to ten times real speed.
+
+67
+00:03:17.673 --> 00:03:21.812
+The policy operates solely on a
+top-down observation and the goal image,
+
+68
+00:03:21.812 --> 00:03:26.237
+and the reward is computed from the
+exact same segmentation masks utilised in
+
+69
+00:03:26.237 --> 00:03:26.869
+simulation.
+
+70
+00:03:26.869 --> 00:03:31.468
+This consistency is precisely what enables
+successful zero-shot transfer without
+
+71
+00:03:31.468 --> 00:03:34.859
+requiring a highly tuned digital
+twin of the physical cell.
+
+72
+00:03:35.209 --> 00:03:39.646
+Quantitatively, across forty physical
+trials of twenty actions each,
+
+73
+00:03:39.646 --> 00:03:43.888
+LaGarNet achieves ninety point
+three percent normalised coverage,
+
+74
+00:03:43.888 --> 00:03:47.151
+eighty point seven percent
+normalised improvement,
+
+75
+00:03:47.151 --> 00:03:51.589
+and an eighty-one point one percent
+maximum intersection over union.
+
+76
+00:03:51.589 --> 00:03:55.439
+It successfully completes
+twenty-seven out of forty trials,
+
+77
+00:03:55.439 --> 00:03:59.355
+against nine out of forty for
+the PlaNet-ClothPick baseline,
+
+78
+00:03:59.355 --> 00:04:03.532
+though a human operator still
+reaches thirty-eight out of forty.
+
+79
+00:04:03.532 --> 00:04:08.818
+Success here means reaching eighty-five
+percent coverage and seventy-five percent
+
+80
+00:04:08.818 --> 00:04:13.647
+maximum intersection over union at any
+point within a twenty-step episode;
+
+81
+00:04:13.647 --> 00:04:19.064
+we relax these thresholds from their
+simulation values to allow for the sim-to-real
+
+82
+00:04:19.064 --> 00:04:19.325
+gap.
+
+83
+00:04:19.325 --> 00:04:21.805
+We also stress-tested a fifth garment,
+
+84
+00:04:21.805 --> 00:04:27.221
+a soft long-sleeved dress whose topology
+is absent from the simulated training set.
+
+85
+00:04:27.221 --> 00:04:32.638
+Evaluated separately over ten further
+trials, the policy recovers most of its area,
+
+86
+00:04:32.638 --> 00:04:37.402
+at seventy-seven percent coverage,
+but never meets the success criterion,
+
+87
+00:04:37.402 --> 00:04:38.968
+scoring zero out of ten.
+
+88
+00:04:39.318 --> 00:04:43.718
+Immediate future work includes integrating
+a learned termination condition and
+
+89
+00:04:43.718 --> 00:04:46.482
+extending the framework
+to goal-directed folding.
+
+90
+00:04:46.482 --> 00:04:47.272
+Looking ahead,
+
+91
+00:04:47.272 --> 00:04:51.785
+we view this formulation as a promising
+pathway toward general deformable-object
+
+92
+00:04:51.785 --> 00:04:52.519
+manipulation.
+
+93
+00:04:52.519 --> 00:04:53.873
+Thank you for listening.
