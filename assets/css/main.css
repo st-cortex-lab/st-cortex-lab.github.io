@@ -246,10 +246,12 @@ address { font-style: normal; margin-bottom: 1em; }
 .media-grid--2 { grid-template-columns: repeat(2, 1fr); }
 .media-grid--3 { grid-template-columns: repeat(3, 1fr); }
 .media-grid--4 { grid-template-columns: repeat(4, 1fr); }
+.media-grid--5 { grid-template-columns: repeat(5, 1fr); gap: 10px; }
+@media (max-width: 900px) { .media-grid--5 { grid-template-columns: repeat(3, 1fr); } }
 .note-text { font-size: .9rem; color: var(--ink-soft); margin-top: 2em; }
 .bibtex { background: var(--surface-alt); border: 1px solid var(--line); border-radius: 6px; padding: 16px; overflow-x: auto; font-size: .82rem; line-height: 1.5; }
 @media (max-width: 640px) {
-  .media-grid--2, .media-grid--3, .media-grid--4 { grid-template-columns: 1fr 1fr; }
+  .media-grid--2, .media-grid--3, .media-grid--4, .media-grid--5 { grid-template-columns: 1fr 1fr; }
   .abstract { text-align: left; }
 }
 

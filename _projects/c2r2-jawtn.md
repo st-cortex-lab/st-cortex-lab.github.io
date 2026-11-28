@@ -14,28 +14,37 @@ abstract: >-
   The pick-and-place primitive underlies most of a robot's manipulation activity, for which the parallel gripper is the most commonly adopted end-effector. With a parallel gripper, a policy must output a grasp angle and both heights, and the grasp holds only by friction, which is more complex than what simple pick-and-place policies output. For general pick and place across a wide range of tasks, a policy also needs precision, knowledge of the global and local scene, and a diverse set of actions, and dense action maps are too coarse for millimetre placement. We build <em>JawRaven</em>, Ravens' ten tasks in MuJoCo for a parallel gripper, and <em>Real-JawRaven</em>, a printable copy of every simulated object. We propose <em>C2R²-JawTN</em>, a coarse-to-fine Transporter that looks again twice in finer, turned windows and learns both heights. We find that a suction benchmark overstates how well a policy places, and that a parallel-gripper policy fails mainly because it places imprecisely. From one overhead RGB-D camera, one architecture solves both of the hardest tasks in most episodes, doubling the naive Transporter's success on the pyramid and more than tripling it on the kits.
 sections:
   - title: Policies compared on the hard tasks
+    text: "Every policy on the same held-out scenes, filmed from the front. Diffusion Policy and ACT act in closed loop and use their whole time budget when they fail, so their clips are sped up to end with the others. On the pyramid they are shown on the white-middle stand their training data show; the other policies' data show the grey-middle one."
     groups:
       - title: "Stack a pyramid, held-out episode 10"
-        cols: 3
+        cols: 5
         items:
+          - { src: cmp_stack-block-pyramid_ep010_dpact_diffusion_n100.gif, caption: "Diffusion Policy (sped up): fails" }
+          - { src: cmp_stack-block-pyramid_ep010_dpact_act_n100.gif, caption: "ACT (sped up): fails" }
           - { src: cmp_stack-block-pyramid_ep010_px_naive.gif, caption: "naive JawTN: fails" }
           - { src: cmp_stack-block-pyramid_ep010_etn_base.gif, caption: "Equivariant TN: fails" }
           - { src: cmp_stack-block-pyramid_ep010_r13_c2r2.gif, caption: "C2R²-JawTN (ours): succeeds" }
       - title: "Stack a pyramid, held-out episode 11"
-        cols: 3
+        cols: 5
         items:
+          - { src: cmp_stack-block-pyramid_ep011_dpact_diffusion_n100.gif, caption: "Diffusion Policy (sped up): fails" }
+          - { src: cmp_stack-block-pyramid_ep011_dpact_act_n100.gif, caption: "ACT (sped up): fails" }
           - { src: cmp_stack-block-pyramid_ep011_px_naive.gif, caption: "naive JawTN: fails" }
           - { src: cmp_stack-block-pyramid_ep011_etn_base.gif, caption: "Equivariant TN: fails" }
           - { src: cmp_stack-block-pyramid_ep011_r13_c2r2.gif, caption: "C2R²-JawTN (ours): succeeds" }
       - title: "Assemble kits, held-out episode 1"
-        cols: 3
+        cols: 5
         items:
+          - { src: cmp_assembling-kits_ep001_dpact_diffusion_n100.gif, caption: "Diffusion Policy (sped up): fails" }
+          - { src: cmp_assembling-kits_ep001_dpact_act_n100.gif, caption: "ACT (sped up): fails" }
           - { src: cmp_assembling-kits_ep001_px_naive.gif, caption: "naive JawTN: fails" }
           - { src: cmp_assembling-kits_ep001_etn_base.gif, caption: "Equivariant TN: fails" }
           - { src: cmp_assembling-kits_ep001_r13_c2r2.gif, caption: "C2R²-JawTN (ours): succeeds" }
       - title: "Assemble kits, held-out episode 3"
-        cols: 3
+        cols: 5
         items:
+          - { src: cmp_assembling-kits_ep003_dpact_diffusion_n100.gif, caption: "Diffusion Policy (sped up): fails" }
+          - { src: cmp_assembling-kits_ep003_dpact_act_n100.gif, caption: "ACT (sped up): fails" }
           - { src: cmp_assembling-kits_ep003_px_naive.gif, caption: "naive JawTN: fails" }
           - { src: cmp_assembling-kits_ep003_etn_base.gif, caption: "Equivariant TN: fails" }
           - { src: cmp_assembling-kits_ep003_r13_c2r2.gif, caption: "C2R²-JawTN (ours): succeeds" }
