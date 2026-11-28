@@ -248,6 +248,9 @@ address { font-style: normal; margin-bottom: 1em; }
 .media-grid--4 { grid-template-columns: repeat(4, 1fr); }
 .media-grid--5 { grid-template-columns: repeat(5, 1fr); gap: 10px; }
 @media (max-width: 900px) { .media-grid--5 { grid-template-columns: repeat(3, 1fr); } }
+.media-grid--centre { display: flex; flex-wrap: wrap; justify-content: center; }
+.media-grid--centre.media-grid--3 > * { flex: 0 0 calc((100% - 32px) / 3); }
+@media (max-width: 640px) { .media-grid--centre.media-grid--3 > * { flex-basis: calc((100% - 16px) / 2); } }
 .note-text { font-size: .9rem; color: var(--ink-soft); margin-top: 2em; }
 .bibtex { background: var(--surface-alt); border: 1px solid var(--line); border-radius: 6px; padding: 16px; overflow-x: auto; font-size: .82rem; line-height: 1.5; }
 @media (max-width: 640px) {

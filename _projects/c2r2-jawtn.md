@@ -17,7 +17,8 @@ sections:
     text: "Every policy on the same held-out scenes, filmed from the front. Diffusion Policy and ACT act in closed loop and use their whole time budget when they fail, so their clips are sped up to end with the others. On the pyramid they are shown on the white-middle stand their training data show; the other policies' data show the grey-middle one."
     groups:
       - title: "Stack a pyramid, held-out episode 10"
-        cols: 5
+        cols: 3
+        centre: true
         items:
           - { src: cmp_stack-block-pyramid_ep010_dpact_diffusion_n100.gif, caption: "Diffusion Policy (sped up): fails" }
           - { src: cmp_stack-block-pyramid_ep010_dpact_act_n100.gif, caption: "ACT (sped up): fails" }
@@ -25,7 +26,8 @@ sections:
           - { src: cmp_stack-block-pyramid_ep010_etn_base.gif, caption: "Equivariant TN: fails" }
           - { src: cmp_stack-block-pyramid_ep010_r13_c2r2.gif, caption: "C2R²-JawTN (ours): succeeds" }
       - title: "Stack a pyramid, held-out episode 11"
-        cols: 5
+        cols: 3
+        centre: true
         items:
           - { src: cmp_stack-block-pyramid_ep011_dpact_diffusion_n100.gif, caption: "Diffusion Policy (sped up): fails" }
           - { src: cmp_stack-block-pyramid_ep011_dpact_act_n100.gif, caption: "ACT (sped up): fails" }
@@ -33,7 +35,8 @@ sections:
           - { src: cmp_stack-block-pyramid_ep011_etn_base.gif, caption: "Equivariant TN: fails" }
           - { src: cmp_stack-block-pyramid_ep011_r13_c2r2.gif, caption: "C2R²-JawTN (ours): succeeds" }
       - title: "Assemble kits, held-out episode 1"
-        cols: 5
+        cols: 3
+        centre: true
         items:
           - { src: cmp_assembling-kits_ep001_dpact_diffusion_n100.gif, caption: "Diffusion Policy (sped up): fails" }
           - { src: cmp_assembling-kits_ep001_dpact_act_n100.gif, caption: "ACT (sped up): fails" }
@@ -41,7 +44,8 @@ sections:
           - { src: cmp_assembling-kits_ep001_etn_base.gif, caption: "Equivariant TN: fails" }
           - { src: cmp_assembling-kits_ep001_r13_c2r2.gif, caption: "C2R²-JawTN (ours): succeeds" }
       - title: "Assemble kits, held-out episode 3"
-        cols: 5
+        cols: 3
+        centre: true
         items:
           - { src: cmp_assembling-kits_ep003_dpact_diffusion_n100.gif, caption: "Diffusion Policy (sped up): fails" }
           - { src: cmp_assembling-kits_ep003_dpact_act_n100.gif, caption: "ACT (sped up): fails" }
