@@ -2,7 +2,7 @@
 layout: project
 title: C2R²-JawTN
 subtitle: Towards General Imitation Pick and Place for Parallel Grippers
-venue: Preprint 2026
+venue: Submitting to RSS 2027
 authors: Halid A. Kadi, Emily Pondaven, John Oyekan, Kasim Terzić, Juan Ye
 affiliation: University of St Andrews and Loughborough University
 links:
