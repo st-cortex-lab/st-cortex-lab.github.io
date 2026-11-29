@@ -19,9 +19,11 @@ layout: default
 
 <section class="section">
   <div class="container narrow project-page">
+    {% if page.teaser_cols %}<div class="media-grid media-grid--{{ page.teaser_cols }} media-grid--teaser">{% endif %}
     {% for m in page.teaser %}
       <figure class="project-fig">{% if m.src contains '.mp4' %}<video controls preload="metadata" playsinline src="{{ base | append: m.src | relative_url }}">{% if m.track %}<track kind="captions" srclang="en" label="English" src="{{ base | append: m.track | relative_url }}" default>{% endif %}</video>{% else %}<img src="{{ base | append: m.src | relative_url }}" alt="{{ m.caption | default: page.title }}" loading="lazy">{% endif %}{% if m.caption %}<figcaption>{{ m.caption }}</figcaption>{% endif %}</figure>
     {% endfor %}
+    {% if page.teaser_cols %}</div>{% endif %}
 
     <h2>Abstract</h2>
     <p class="abstract">{{ page.abstract }}</p>

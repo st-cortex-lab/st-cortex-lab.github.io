@@ -248,6 +248,7 @@ address { font-style: normal; margin-bottom: 1em; }
 .media-grid--4 { grid-template-columns: repeat(4, 1fr); }
 .media-grid--5 { grid-template-columns: repeat(5, 1fr); gap: 10px; }
 @media (max-width: 900px) { .media-grid--5 { grid-template-columns: repeat(3, 1fr); } }
+@media (max-width: 520px) { .media-grid--teaser { grid-template-columns: 1fr; } }
 .media-grid--centre { display: flex; flex-wrap: wrap; justify-content: center; }
 .media-grid--centre.media-grid--3 > * { flex: 0 0 calc((100% - 32px) / 3); }
 @media (max-width: 640px) { .media-grid--centre.media-grid--3 > * { flex-basis: calc((100% - 16px) / 2); } }
