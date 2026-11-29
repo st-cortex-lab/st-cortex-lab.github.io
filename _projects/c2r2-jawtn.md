@@ -8,9 +8,10 @@ affiliation: University of St Andrews and Loughborough University
 links:
   - { label: "Paper (coming soon)", url: "#" }
   - { label: "Code (coming soon)", url: "#" }
-teaser_cols: 2
+teaser_cols: 3
 teaser:
   - { src: real_pick_red_in_green.mp4, caption: "C2R²-JawTN on the real UR3e: putting the red block in the green bowl" }
+  - { src: real_stack_block_pyramid.mp4, caption: "C2R²-JawTN on the real UR3e: stacking the block pyramid" }
   - { src: real_towers_of_hanoi.mp4, caption: "C2R²-JawTN on the real UR3e: moving the rings of the towers of Hanoi" }
 abstract: >-
   The pick-and-place primitive underlies most of a robot's manipulation activity, for which the parallel gripper is the most commonly adopted end-effector. With a parallel gripper, a policy must output a grasp angle and both heights, and the grasp holds only by friction, which is more complex than what simple pick-and-place policies output. For general pick and place across a wide range of tasks, a policy also needs precision, knowledge of the global and local scene, and a diverse set of actions, and dense action maps are too coarse for millimetre placement. We build <em>JawRaven</em>, Ravens' ten tasks in MuJoCo for a parallel gripper, and <em>Real-JawRaven</em>, a printable copy of every simulated object. We propose <em>C2R²-JawTN</em>, a coarse-to-fine Transporter that looks again twice in finer, turned windows and learns both heights. We find that a suction benchmark overstates how well a policy places, and that a parallel-gripper policy fails mainly because it places imprecisely. From one overhead RGB-D camera, one architecture solves both of the hardest tasks in most episodes, doubling the naive Transporter's success on the pyramid and more than tripling it on the kits.
