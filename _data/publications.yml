@@ -35,7 +35,7 @@
       image: /assets/img/papers/lagarnet.jpg
       website: /projects/lagarnet/
       venue: "Under review, IEEE RA-L"
-      links: { arXiv: "https://arxiv.org/abs/2508.17070", code: "https://github.com/st-cortex-lab/LaGarNet" }
+      links: { arXiv: "https://arxiv.org/abs/2611.37632", code: "https://github.com/st-cortex-lab/LaGarNet" }
     - authors: "H. A. Kadi, K. Terzić"
       title: "Agent-Arena: A General Framework for Evaluating Control Algorithms"
       image: /assets/img/papers/agent-arena.jpg

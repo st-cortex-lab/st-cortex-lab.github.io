@@ -6,7 +6,7 @@ venue: Under review, IEEE RA-L
 authors: Halid A. Kadi, John Oyekan, Kasim Terzić
 affiliation: University of St Andrews, University of York and Loughborough University
 links:
-  - { label: arXiv, url: "https://arxiv.org/abs/2508.17070" }
+  - { label: arXiv, url: "https://arxiv.org/abs/2611.37632" }
   - { label: Code, url: "https://github.com/st-cortex-lab/LaGarNet" }
   - { label: Dataset & Models, url: "https://drive.google.com/drive/folders/1XZmaZHlttVr4IizSIaFIwCtVYrEf-SkZ?usp=sharing" }
 teaser:
@@ -61,8 +61,8 @@ bibtex: |
   @article{kadi2025lagarnet,
     title={LaGarNet: Latent World Models for Quasi-Static Pick-and-Place Garment Flattening},
     author={Kadi, Halid Abdulrahim and Oyekan, John and Terzi{\'c}, Kasim},
-    journal={arXiv preprint arXiv:2508.17070},
-    year={2025}
+    journal={arXiv preprint arXiv:2611.37632},
+    year={2026}
   }
 ---
 <h2>Real-World Results</h2>
